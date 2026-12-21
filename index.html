@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#eef2fb,#070b1d);--bg2:light-dark(#e2e9f8,#0d1430);
@@ -171,6 +172,55 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
 .faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;background:linear-gradient(135deg,var(--blue),var(--blue2));transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{color:var(--mute);padding:0 0 20px}
+
+/* ===== Motion design ===== */
+/* Intro avec les deux logos */
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#ffffff,#dfe7fb 70%);transition:opacity .6s,visibility .6s}
+:root[data-theme=dark] #intro{background:radial-gradient(circle at 50% 45%,#16204a,#070b1d 70%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #intro{background:radial-gradient(circle at 50% 45%,#16204a,#070b1d 70%)}}
+#intro.out{opacity:0;visibility:hidden}
+#intro{animation:gone .6s 3s forwards}@keyframes gone{to{opacity:0;visibility:hidden}}
+#intro .pair{display:flex;align-items:center;gap:clamp(14px,4vw,34px)}
+#intro img{width:clamp(96px,24vw,170px);height:clamp(96px,24vw,170px);border-radius:28%;object-fit:cover;border:4px solid rgba(255,255,255,.9);box-shadow:0 24px 60px rgba(47,107,255,.35)}
+#intro .l{animation:inL .9s cubic-bezier(.2,.9,.3,1.2) both}
+#intro .r{animation:inR .9s cubic-bezier(.2,.9,.3,1.2) both}
+#intro .x{width:clamp(44px,10vw,70px);height:clamp(44px,10vw,70px);border-radius:50%;display:grid;place-items:center;color:#fff;font:800 clamp(24px,5vw,36px) "Plus Jakarta Sans";background:linear-gradient(135deg,var(--blue),var(--blue2));box-shadow:0 0 0 0 rgba(47,107,255,.5);animation:pop .5s .7s cubic-bezier(.3,1.6,.5,1) both,ring 1.2s 1.2s ease-out}
+#intro p{margin-top:26px;text-align:center;font:800 clamp(20px,4.6vw,30px) "Plus Jakarta Sans";color:var(--ink);animation:up .7s 1s both}
+#intro small{display:block;margin-top:8px;font:600 13px Inter;letter-spacing:.28em;color:var(--mute)}
+#intro .bar{width:160px;height:4px;margin:22px auto 0;border-radius:4px;background:rgba(47,107,255,.15);overflow:hidden}
+#intro .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--blue2));animation:load 2.2s ease-in-out both}
+@keyframes inL{from{opacity:0;transform:translateX(-60vw) rotate(-20deg)}}
+@keyframes inR{from{opacity:0;transform:translateX(60vw) rotate(20deg)}}
+@keyframes pop{from{opacity:0;transform:scale(0)}}
+@keyframes ring{to{box-shadow:0 0 0 40px rgba(47,107,255,0)}}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+@keyframes load{from{width:0}to{width:100%}}
+
+/* Bouton de réservation qui attire l'œil */
+.btn.pay{position:relative;overflow:hidden;animation:pulse 2.4s ease-in-out infinite}
+.btn.pay::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+.btn.pay i{animation:nudge 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 14px 34px rgba(47,107,255,.45),0 0 0 0 rgba(47,107,255,.45)}50%{box-shadow:0 14px 34px rgba(47,107,255,.55),0 0 0 14px rgba(47,107,255,0)}}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+
+/* Apparition au défilement */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.on{opacity:1;transform:none}
+/* Éléments flottants */
+.orb{animation:float 9s ease-in-out infinite}
+.o2{animation-delay:-3s}.o3{animation-delay:-5s}.o4{animation-delay:-7s}
+@keyframes float{50%{translate:0 -24px}}
+.card-p.a{animation:bob 6s ease-in-out infinite}
+.card-p.b{animation:bob 6s -3s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -12px}}
+.hero h1,.hero .lead,.hero .chips,.hero .btn,.hero .count{animation:up .8s both}
+.hero .lead{animation-delay:.1s}.hero .chips{animation-delay:.2s}.hero .btn{animation:up .8s .3s both,pulse 2.4s 1.2s ease-in-out infinite}.hero .count{animation-delay:.4s}
+.glass{transition:transform .3s,box-shadow .3s}
+@media(hover:hover){.vol:hover,.speak:hover,.aud div:hover,.day:hover{transform:translateY(-6px)}}
+.count b{display:inline-block}
+.count b.tick{animation:tick .4s}
+@keyframes tick{from{transform:translateY(-6px);opacity:.4}}
 .mbar{display:none}
 
 @media(max-width:900px){
@@ -203,6 +253,13 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+ <div>
+  <div class="pair"><img class="l" src="img/logo-diabate.jpg" alt=""><span class="x">×</span><img class="r" src="img/logo-benib.jpg" alt=""></div>
+  <p>Spots pub et UGC avec l'IA<small>MASTERCLASS</small></p>
+  <div class="bar"><i></i></div>
+ </div>
+</div>
 <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span>
 
 <div class="wrap">
@@ -254,7 +311,7 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
 
 
 <section class="reel" id="realisations">
- <div class="wrap"><div class="head">
+ <div class="wrap"><div class="rv head">
   <p class="kick">Ce que vous allez savoir faire</p>
   <h2>Des vidéos réalisées avec l'IA</h2>
   <p>Spots publicitaires et vidéos UGC : voici le type de vidéos que vous apprendrez à créer.</p>
@@ -263,13 +320,13 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
 </section>
 
 <section id="programme">
- <div class="head">
+ <div class="rv head">
   <p class="kick">Ce que vous allez apprendre</p>
   <h2>Deux expertises, une seule masterclass</h2>
   <p>Deux façons de faire vendre en vidéo grâce à l'IA, présentées par ceux qui les pratiquent.</p>
  </div>
  <div class="two">
-  <article class="vol glass">
+  <article class="rv vol glass">
    <span class="badge">Volet 1 · Spots publicitaires</span>
    <div class="who"><img src="img/logo-diabate.jpg" alt=""><div><b>Diabaté Concept</b><small>Créateur et coach en spots publicitaires</small></div></div>
    <h3>Créer un spot pub complet avec l'IA</h3>
@@ -280,7 +337,7 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
     <li>Assembler un spot prêt pour les réseaux sociaux</li>
    </ul>
   </article>
-  <article class="vol glass">
+  <article class="rv vol glass">
    <span class="badge alt">Volet 2 · Vidéos UGC</span>
    <div class="who"><img src="img/logo-benib.jpg" alt=""><div><b>Béni B</b><small>Entrepreneur web, créateur de vidéos UGC</small></div></div>
    <h3>Des vidéos UGC ultra réalistes</h3>
@@ -295,12 +352,12 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
 </section>
 
 <section id="intervenants">
- <div class="head">
+ <div class="rv head">
   <p class="kick">Vos intervenants</p>
   <h2>Ils vous guident pas à pas</h2>
  </div>
  <div class="two">
-  <article class="speak glass">
+  <article class="rv speak glass">
    <div class="ph"><img src="img/diabate.jpg" alt="Portrait de Diabaté Concept"></div>
    <div>
     <div class="brand"><img src="img/logo-diabate.jpg" alt="Logo Diabaté Concept"><h3>Diabaté Concept</h3></div>
@@ -308,7 +365,7 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
     <p class="mute">Spécialiste des spots publicitaires réalisés avec l'intelligence artificielle, il forme créateurs et entrepreneurs à produire des publicités vidéo efficaces.</p>
    </div>
   </article>
-  <article class="speak glass">
+  <article class="rv speak glass">
    <div class="ph"><img class="cut" src="img/benny.webp" alt="Portrait de Béni B"></div>
    <div>
     <div class="brand"><img src="img/logo-benib.jpg" alt="Logo Béni B"><h3>Béni B</h3></div>
@@ -320,11 +377,11 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
 </section>
 
 <section id="public">
- <div class="head">
+ <div class="rv head">
   <p class="kick">Pour qui ?</p>
   <h2>Pour tous ceux qui veulent vendre en vidéo</h2>
  </div>
- <div class="aud">
+ <div class="aud rvg">
   <div class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><b>Entrepreneurs</b><p>Promouvoir votre activité sans payer un tournage.</p></div>
   <div class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><b>Créateurs de contenu</b><p>Ajouter la pub et l'UGC à vos compétences.</p></div>
   <div class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><b>Freelances</b><p>Proposer un nouveau service à vos clients.</p></div>
@@ -333,19 +390,19 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
 </section>
 
 <section id="dates">
- <div class="head">
+ <div class="rv head">
   <p class="kick">Le rendez-vous</p>
   <h2>Deux soirées en direct</h2>
   <p>À 20h30, pour que chacun puisse suivre après sa journée.</p>
  </div>
  <div class="days">
-  <div class="day glass"><div class="cal"><span>Samedi</span><b>26</b></div><div><h3>Session 1</h3><p>Samedi 26 décembre · 20h30 (GMT+1)</p></div></div>
-  <div class="day glass"><div class="cal"><span>Dimanche</span><b>27</b></div><div><h3>Session 2</h3><p>Dimanche 27 décembre · 20h30 (GMT+1)</p></div></div>
+  <div class="rv day glass"><div class="cal"><span>Samedi</span><b>26</b></div><div><h3>Session 1</h3><p>Samedi 26 décembre · 20h30 (GMT+1)</p></div></div>
+  <div class="rv day glass"><div class="cal"><span>Dimanche</span><b>27</b></div><div><h3>Session 2</h3><p>Dimanche 27 décembre · 20h30 (GMT+1)</p></div></div>
  </div>
 </section>
 
 <section id="tarif">
- <div class="price glass">
+ <div class="rv price glass">
   <p class="kick">Inscription</p>
   <div class="amount">5 000 <small>FCFA</small></div>
   <p class="mute">pour les 2 soirées de masterclass</p>
@@ -362,18 +419,18 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
 </section>
 
 <section id="faq">
- <div class="head">
+ <div class="rv head">
   <p class="kick">Questions fréquentes</p>
   <h2>Vous avez des questions ?</h2>
  </div>
  <div class="faq">
-  <details class="glass"><summary>Comment se déroule la masterclass ?</summary><p>En ligne et en direct, sur deux soirées : samedi 26 et dimanche 27 décembre, à 20h30 (GMT+1).</p></details>
-  <details class="glass"><summary>Combien coûte l'inscription ?</summary><p>5 000 FCFA pour les deux soirées, payés une seule fois.</p></details>
-  <details class="glass"><summary>Comment je paie ?</summary><p>Cliquez sur « Je réserve ma place » : vous arrivez sur la page de paiement sécurisée Maketou.</p></details>
-  <details class="glass"><summary>Que se passe-t-il après mon paiement ?</summary><p>Vous recevez le lien du groupe WhatsApp de la masterclass, où toutes les informations sont partagées.</p></details>
-  <details class="glass"><summary>Qui sont les intervenants ?</summary><p>Diabaté Concept, créateur et coach en spots publicitaires avec l'IA, et Béni B, entrepreneur web spécialisé dans les vidéos UGC ultra réalistes.</p></details>
-  <details class="glass"><summary>À qui s'adresse la masterclass ?</summary><p>Aux entrepreneurs, créateurs de contenu, freelances et community managers qui veulent créer des vidéos qui font vendre.</p></details>
-  <details class="glass"><summary>De quoi ai-je besoin pour suivre ?</summary><p>D'un téléphone ou d'un ordinateur avec une connexion internet.</p></details>
+  <details class="rv glass"><summary>Comment se déroule la masterclass ?</summary><p>En ligne et en direct, sur deux soirées : samedi 26 et dimanche 27 décembre, à 20h30 (GMT+1).</p></details>
+  <details class="rv glass"><summary>Combien coûte l'inscription ?</summary><p>5 000 FCFA pour les deux soirées, payés une seule fois.</p></details>
+  <details class="rv glass"><summary>Comment je paie ?</summary><p>Cliquez sur « Je réserve ma place » : vous arrivez sur la page de paiement sécurisée Maketou.</p></details>
+  <details class="rv glass"><summary>Que se passe-t-il après mon paiement ?</summary><p>Vous recevez le lien du groupe WhatsApp de la masterclass, où toutes les informations sont partagées.</p></details>
+  <details class="rv glass"><summary>Qui sont les intervenants ?</summary><p>Diabaté Concept, créateur et coach en spots publicitaires avec l'IA, et Béni B, entrepreneur web spécialisé dans les vidéos UGC ultra réalistes.</p></details>
+  <details class="rv glass"><summary>À qui s'adresse la masterclass ?</summary><p>Aux entrepreneurs, créateurs de contenu, freelances et community managers qui veulent créer des vidéos qui font vendre.</p></details>
+  <details class="rv glass"><summary>De quoi ai-je besoin pour suivre ?</summary><p>D'un téléphone ou d'un ordinateur avec une connexion internet.</p></details>
  </div>
 </section>
 </main>
@@ -403,6 +460,19 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
  const DEBUT = new Date("2026-12-26T20:30:00+01:00");
 
 
+
+ // Intro : les deux logos, puis ouverture du site
+ const intro=document.getElementById("intro");
+ const hide=()=>{intro.classList.add("out");setTimeout(()=>intro.remove(),700)};
+ intro.addEventListener("click",hide);
+ setTimeout(hide,2400);
+
+ // Apparition au défilement
+ document.querySelectorAll(".rvg>div").forEach((d,i)=>{d.classList.add("rv");d.style.transitionDelay=i*0.1+"s"});
+ document.querySelectorAll(".two .rv,.days .rv,.faq .rv").forEach(d=>{const i=[...d.parentNode.children].indexOf(d);d.style.transitionDelay=i*0.08+"s"});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.12});
+ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
  // Bande de vidéos (sans son)
  const clips=[["spot1","h"],["ugc1","v"],["spot2","h"],["spot3","h"],["ugc2","v"],["spot4","h"]];
  const one=clips.map(([n,t])=>`<div class="clip ${t}"><video src="vid/${n}.mp4" poster="vid/${n}.jpg" muted autoplay loop playsinline preload="metadata" disablepictureinpicture></video><span>${t=="h"?"Spot pub":"UGC"}</span></div>`).join("");
@@ -425,7 +495,7 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
   el("d").textContent = Math.floor(s / 86400);
   el("h").textContent = Math.floor(s % 86400 / 3600);
   el("m").textContent = Math.floor(s % 3600 / 60);
-  el("s").textContent = s % 60;
+  el("s").textContent = s % 60; const sb=el("s"); sb.classList.remove("tick"); void sb.offsetWidth; sb.classList.add("tick");
  };
  const timer = setInterval(tick, 1000); tick();
 
