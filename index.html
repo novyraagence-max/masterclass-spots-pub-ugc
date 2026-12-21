@@ -223,6 +223,35 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
 @keyframes tick{from{transform:translateY(-6px);opacity:.4}}
 .mbar{display:none}
 
+/* bonus */
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pk{padding:24px;position:relative}
+.pk .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue2));box-shadow:0 10px 22px rgba(47,107,255,.35);margin-bottom:16px}
+.pk .ic svg{width:26px;height:26px}
+.pk h3{margin-bottom:6px}
+.pk p{color:var(--mute);font-size:15px}
+.pk .free{position:absolute;top:18px;right:18px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;color:#0f7a3c;background:light-dark(#dcf6e6,rgba(31,168,85,.18))}
+.vip{margin-top:34px;padding:30px;border-radius:28px;position:relative;overflow:hidden;background:linear-gradient(135deg,#1b2a7a,#3b4fe0 55%,#2f6bff);color:#fff;box-shadow:0 22px 50px rgba(47,90,220,.35)}
+.vip::before{content:"";position:absolute;inset:-40% -10% auto auto;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(245,184,28,.35),transparent 65%);animation:glow 5s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.15);opacity:.7}}
+.vip>*{position:relative}
+.vip .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#2a1700;background:linear-gradient(90deg,var(--orange),var(--gold));animation:wob 3s ease-in-out infinite}
+@keyframes wob{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}95%{transform:rotate(-1deg)}}
+.vip h3{font-size:clamp(24px,3.6vw,32px);margin:14px 0 6px}
+.vip>p{color:#dbe3ff}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.vgrid div{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.vgrid svg{flex:none;width:28px;height:28px;color:var(--gold)}
+.vgrid b{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:17px;margin-bottom:2px}
+.vgrid small{color:#c9d4ff;font-size:14px}
+.vcd{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:600}
+.vcd span{min-width:58px;text-align:center;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.14);font:800 20px "Plus Jakarta Sans"}
+.vcd span small{display:block;font:500 11px Inter;color:#c9d4ff}
+.vip .tag svg{width:16px;height:16px}
+.vcd em{font-style:normal}
+.vip.fin .vcd,.vip.fin .tag{display:none}
+@media(max-width:900px){.packs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.vcd em{flex-basis:100%}.vgrid{grid-template-columns:minmax(0,1fr)}.vip{padding:24px 20px}}
 @media(max-width:900px){
  .hero{grid-template-columns:minmax(0,1fr);padding-top:40px;gap:28px}
  .duo{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;order:-1}
@@ -401,6 +430,29 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
  </div>
 </section>
 
+<section id="bonus">
+ <div class="rv head">
+  <p class="kick">Bonus offerts</p>
+  <h2>Repartez avec des outils prêts à l'emploi</h2>
+  <p>Tous les inscrits reçoivent le pack de 3 modèles, pour passer à la pratique dès la fin de la masterclass.</p>
+ </div>
+ <div class="packs">
+  <div class="rv pk glass"><span class="free">Offert</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Modèle de script UGC</h3><p>La méthode en 4 temps, une fiche à remplir et 3 exemples complets.</p></div>
+  <div class="rv pk glass"><span class="free">Offert</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>20 accroches prêtes à copier</h3><p>Les phrases qui retiennent l'attention dès les 3 premières secondes.</p></div>
+  <div class="rv pk glass"><span class="free">Offert</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 2v4M15 2v4M8 11l2 2 4-4M8 17h8"/></svg></div><h3>Modèle de brief vidéo</h3><p>Objectif, cible, message, plan de tournage et liste de vérification.</p></div>
+ </div>
+ <div class="rv vip" id="vip">
+  <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>Réservé aux 20 premiers inscrits</span>
+  <h3>2 bonus exceptionnels en plus</h3>
+  <p>Pour les 20 premiers inscrits, jusqu'au vendredi 25 décembre au soir.</p>
+  <div class="vgrid">
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h4M7 12h7"/></svg><p><b>Formation en community management</b><small>Offerte, en auto-formation : vous la suivez depuis chez vous, à votre rythme.</small></p></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><p><b>7 jours d'accompagnement premium</b><small>Un accès de 7 jours à l'accompagnement premium d'EduNova Academy.</small></p></div>
+  </div>
+  <div class="vcd" id="vcd"><em>Fin de l'offre dans</em><span id="vb-d">0<small>jours</small></span><span id="vb-h">0<small>h</small></span><span id="vb-m">0<small>min</small></span></div>
+ </div>
+</section>
+
 <section id="tarif">
  <div class="rv price glass">
   <p class="kick">Inscription</p>
@@ -411,6 +463,8 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
    <li>Le volet spots publicitaires et le volet UGC</li>
    <li>Démonstrations pas à pas</li>
    <li>Accès au groupe WhatsApp des participants</li>
+   <li>Le pack de 3 modèles offert (script, accroches, brief)</li>
+   <li>Pour les 20 premiers : formation en community management et 7 jours d'accompagnement premium EduNova</li>
   </ul>
   <a class="btn pay" href="#tarif">Je paie et je réserve <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
   <p id="pay-msg">Le lien de paiement arrive très bientôt.</p>
@@ -428,6 +482,7 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
   <details class="rv glass"><summary>Combien coûte l'inscription ?</summary><p>5 000 FCFA pour les deux soirées, payés une seule fois.</p></details>
   <details class="rv glass"><summary>Comment je paie ?</summary><p>Cliquez sur « Je réserve ma place » : vous arrivez sur la page de paiement sécurisée Maketou.</p></details>
   <details class="rv glass"><summary>Que se passe-t-il après mon paiement ?</summary><p>Vous recevez le lien du groupe WhatsApp de la masterclass, où toutes les informations sont partagées.</p></details>
+  <details class="rv glass"><summary>Quels sont les bonus ?</summary><p>Tous les inscrits reçoivent le pack de 3 modèles : script UGC, 20 accroches et brief vidéo. Les 20 premiers inscrits, jusqu'au vendredi 25 décembre au soir, reçoivent en plus une formation en community management en auto-formation et 7 jours d'accompagnement premium EduNova Academy.</p></details>
   <details class="rv glass"><summary>Qui sont les intervenants ?</summary><p>Diabaté Concept, créateur et coach en spots publicitaires avec l'IA, et Béni B, entrepreneur web spécialisé dans les vidéos UGC ultra réalistes.</p></details>
   <details class="rv glass"><summary>À qui s'adresse la masterclass ?</summary><p>Aux entrepreneurs, créateurs de contenu, freelances et community managers qui veulent créer des vidéos qui font vendre.</p></details>
   <details class="rv glass"><summary>De quoi ai-je besoin pour suivre ?</summary><p>D'un téléphone ou d'un ordinateur avec une connexion internet.</p></details>
@@ -505,6 +560,20 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
   const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   root.dataset.theme = dark ? "light" : "dark";
  });
+}
+
+{ // compte à rebours des bonus exceptionnels
+ const FIN_BONUS = new Date("2026-12-25T23:59:00+01:00");
+ const vip = document.getElementById("vip");
+ const set = (k,v,u) => { const e = document.getElementById("vb-"+k); if (e) e.innerHTML = v + "<small>" + u + "</small>"; };
+ const tick = () => {
+  const ms = FIN_BONUS - Date.now();
+  if (ms <= 0) { vip.classList.add("fin"); vip.querySelector("h3").textContent = "Les bonus exceptionnels sont terminés"; vip.querySelector("p").textContent = "Le pack de 3 modèles reste offert à tous les inscrits."; return; }
+  const m = Math.floor(ms/60000);
+  set("d", Math.floor(m/1440), "jours"); set("h", Math.floor(m%1440/60), "h"); set("m", m%60, "min");
+  setTimeout(tick, 20000);
+ };
+ tick();
 }
 </script>
 </body>
