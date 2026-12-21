@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spots pub et UGC avec l'IA</title>
+<meta name="claude:search" content="Page d'inscription à une masterclass en ligne de deux soirées sur la création de spots publicitaires et de vidéos UGC ultra réalistes avec l'intelligence artificielle. Style verre dépoli bleu clair, portraits des deux intervenants, compte à rebours, tarif et bouton de réservation. Landing page de webinaire, page de vente de formation.">
+<meta name="description" content="Masterclass en ligne les 26 et 27 décembre à 20h30 : créez des spots publicitaires et des vidéos UGC ultra réalistes avec l'IA. 5 000 FCFA les 2 soirées.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2fb,#070b1d);--bg2:light-dark(#e2e9f8,#0d1430);
+--ink:light-dark(#0b1233,#eef2ff);--mute:light-dark(#5b6785,#9aa6c8);
+--blue:#2f6bff;--blue2:#3b4fe0;--link:light-dark(#1f5cf0,#7ea2ff);
+--gold:#f5b81c;--orange:#f08a1c;
+--glass:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.06));
+--line:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.12));
+--shadow:light-dark(0 14px 40px rgba(47,90,200,.14),0 14px 40px rgba(0,0,0,.45));
+--orb:light-dark(rgba(120,150,255,.35),rgba(60,90,255,.28))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
+body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;position:relative}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(38px,7vw,64px);font-weight:800}
+h2{font-size:clamp(28px,4.4vw,42px);font-weight:800}
+h3{font-size:21px;font-weight:700}
+p{margin:0}
+a{color:var(--link)}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.kick{font-size:13px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
+.mute{color:var(--mute)}
+
+/* orbes décoratives */
+.orb{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;
+background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),transparent 60%),var(--orb);
+box-shadow:inset 0 0 0 10px light-dark(rgba(255,255,255,.5),rgba(255,255,255,.04)),0 20px 60px rgba(47,107,255,.18)}
+.o1{width:360px;height:360px;top:-140px;left:-150px}
+.o2{width:220px;height:220px;top:280px;right:-90px}
+.o3{width:300px;height:300px;top:1500px;left:-170px}
+.o4{width:340px;height:340px;bottom:120px;right:-160px}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:8px 10px 8px 28px;border-radius:999px;border:1px solid rgba(255,255,255,.35);
+background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;font:700 17px "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer;
+box-shadow:0 14px 34px rgba(47,107,255,.45);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(47,107,255,.55)}
+.btn i{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-style:normal}
+.btn svg{width:20px;height:20px}
+.btn.sm{min-height:44px;padding:4px 6px 4px 18px;font-size:15px;box-shadow:0 8px 20px rgba(47,107,255,.35)}
+.btn.sm i{width:34px;height:34px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* navigation */
+header{position:sticky;top:12px;z-index:10;margin-top:12px}
+nav{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;border-radius:22px}
+.logos{display:flex;gap:8px;align-items:center;margin-right:auto}
+.logos img{width:42px;height:42px;border-radius:12px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.logos span{font:700 15px "Plus Jakarta Sans",sans-serif;margin-left:6px}
+.moon{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--glass);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow)}
+.moon svg{width:20px;height:20px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding:64px 0 40px}
+.hero .lead{font-size:18px;color:var(--mute);margin:20px 0 26px;max-width:34em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:16px;font-weight:500;font-size:15px}
+.chip svg{width:18px;height:18px;color:var(--link);flex:none}
+.chip b{font-weight:600}
+.count{display:flex;gap:10px;margin-top:30px}
+.count div{width:74px;padding:12px 0;text-align:center;border-radius:18px}
+.count b{display:block;font:800 26px "Plus Jakarta Sans",sans-serif}
+.count small{font-size:12px;color:var(--mute)}
+.duo{position:relative;height:560px}
+.card-p{position:absolute;width:52%;border-radius:30px;overflow:hidden;padding:0}
+.card-p .ph{aspect-ratio:3/4;background:radial-gradient(circle at 50% 35%,#ffffff,#dfe7fb)}
+.card-p img.p{width:100%;height:100%;object-fit:cover;object-position:top}
+.card-p.a{left:0;top:30px;transform:rotate(-3deg)}
+.card-p.b{right:0;top:120px;transform:rotate(3deg)}
+.card-p.b .ph{background:radial-gradient(circle at 50% 35%,#ffffff,#d6e1fb)}
+.card-p.b img.p{object-fit:contain;object-position:bottom}
+.tag{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:18px;background:rgba(255,255,255,.82);color:#0b1233;backdrop-filter:blur(10px)}
+.tag img{width:40px;height:40px;border-radius:11px;object-fit:cover}
+.tag b{display:block;font:700 15px "Plus Jakarta Sans",sans-serif;line-height:1.2}
+.tag small{font-size:12px;color:#5b6785}
+
+
+/* bande de vidéos */
+.reel{padding:24px 0 8px}
+.reel .head{margin-bottom:28px}
+.band{margin:0 calc(50% - 50vw);overflow:hidden;padding:14px 0 30px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:18px;width:max-content;animation:slide 60s linear infinite}
+@media(hover:hover){.band:hover .track{animation-play-state:paused}}
+@keyframes slide{to{transform:translateX(calc(-50% - 9px))}}
+.clip{position:relative;flex:none;height:300px;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#0b1233}
+.clip.h{aspect-ratio:16/9}.clip.v{aspect-ratio:9/16}
+.clip video{width:100%;height:100%;object-fit:cover;display:block}
+.clip span{position:absolute;left:10px;top:10px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;color:#fff;background:linear-gradient(90deg,var(--blue),var(--blue2))}
+.clip.v span{background:linear-gradient(90deg,var(--orange),var(--gold));color:#2a1700}
+@media(max-width:600px){.clip{height:220px}.track{gap:12px;animation-duration:45s}@keyframes slide{to{transform:translateX(calc(-50% - 6px))}}}
+
+
+/* sections */
+section{padding:72px 0}
+.head{text-align:center;max-width:640px;margin:0 auto 40px}
+.head h2{margin-top:10px}
+.head p{margin-top:14px;color:var(--mute);font-size:17px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.vol{padding:30px}
+.vol .who{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.vol .who img{width:56px;height:56px;border-radius:16px;object-fit:cover}
+.vol .who small{display:block;color:var(--mute);font-size:14px}
+.vol h3{margin-bottom:10px}
+.vol ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.vol li{display:flex;gap:12px;align-items:flex-start}
+.vol li::before{content:"";flex:none;width:24px;height:24px;margin-top:1px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--blue2)) center/14px no-repeat;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"),linear-gradient(135deg,var(--blue),var(--blue2))}
+.badge{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;background:linear-gradient(90deg,var(--blue),var(--blue2));margin-bottom:14px}
+.badge.alt{background:linear-gradient(90deg,var(--orange),var(--gold));color:#2a1700}
+
+.speak{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:20px;align-items:center}
+.speak .ph{aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fff,#dbe4fa)}
+.speak .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.speak .ph img.cut{object-fit:contain;object-position:bottom}
+.speak .brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.speak .brand img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+.speak .role{color:var(--link);font-weight:600;font-size:15px;margin:4px 0 10px}
+
+.aud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.aud div{padding:24px}
+.aud svg{width:44px;height:44px;padding:10px;border-radius:14px;background:light-dark(#fff,rgba(255,255,255,.08));color:var(--link);box-shadow:0 6px 16px rgba(47,107,255,.15);margin-bottom:16px}
+.aud b{display:block;font:700 17px "Plus Jakarta Sans",sans-serif;margin-bottom:6px}
+.aud p{font-size:15px;color:var(--mute)}
+
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.day{display:flex;gap:22px;align-items:center;padding:26px}
+.cal{flex:none;width:92px;border-radius:20px;overflow:hidden;text-align:center;background:light-dark(#fff,rgba(255,255,255,.08));box-shadow:0 8px 20px rgba(47,107,255,.15)}
+.cal span{display:block;padding:5px 0;font-size:13px;font-weight:600;color:#fff;background:linear-gradient(90deg,var(--blue),var(--blue2))}
+.cal b{display:block;font:800 38px/1.3 "Plus Jakarta Sans",sans-serif;padding:4px 0}
+.day p{color:var(--mute)}
+.day h3{margin-bottom:6px}
+
+.price{max-width:620px;margin:0 auto;padding:40px 32px;text-align:center}
+.amount{font:800 clamp(52px,10vw,76px)/1 "Plus Jakarta Sans",sans-serif;margin:16px 0 6px;background:linear-gradient(90deg,var(--blue),var(--blue2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.amount small{font-size:.4em}
+.price ul{list-style:none;padding:0;margin:26px auto 30px;display:grid;gap:12px;text-align:left;max-width:380px}
+.price li{display:flex;gap:12px}
+.price li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;background:linear-gradient(135deg,var(--blue),var(--blue2))}
+.note{margin-top:16px;font-size:14px;color:var(--mute)}
+#pay-msg{display:none;margin-top:14px;font-size:14px;font-weight:500;color:var(--link)}
+
+.sep{display:flex;align-items:center;gap:18px;justify-content:center;margin:0 auto}
+.sep::before,.sep::after{content:"";height:1px;width:80px;background:var(--mute);opacity:.5}
+
+footer{padding:40px 0 56px;text-align:center}
+footer .logos{justify-content:center;margin:0 0 18px}
+footer .logos img{width:56px;height:56px;border-radius:16px}
+footer p{font-size:14px;color:var(--mute);margin-top:14px}
+
+.spons{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:8px 16px 8px 8px;border-radius:18px;font-size:14px;color:var(--mute)}
+.spons img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+.spons b{color:var(--ink)}
+.mbar{display:none}
+
+@media(max-width:900px){
+ .hero{grid-template-columns:minmax(0,1fr);padding-top:40px;gap:28px}
+ .duo{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;order:-1}
+ .card-p{position:relative;width:auto;top:auto!important;left:auto;right:auto}
+ .card-p.a{transform:rotate(-2deg)}.card-p.b{transform:rotate(2deg);margin-top:26px}
+ .two,.days{grid-template-columns:minmax(0,1fr)}
+ .aud{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ section{padding:52px 0}
+ .speak{grid-template-columns:minmax(0,1fr)}
+ .speak .ph{max-width:240px;width:100%;margin:0 auto}
+ .aud{grid-template-columns:minmax(0,1fr)}
+ .tag{left:8px;right:8px;bottom:8px;padding:6px 8px 6px 6px;gap:8px}
+ .tag img{width:30px;height:30px;border-radius:9px}
+ .tag b{font-size:13px}.tag small{font-size:11px}
+ .logos span{display:none}
+ nav .btn{display:none}
+ .count div{flex:1;width:auto}
+ .vol,.price{padding:26px 20px}
+ .day{padding:20px;gap:16px}.cal{width:76px}
+ .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 18px;border-radius:22px}
+ .mbar b{font:800 18px "Plus Jakarta Sans",sans-serif;display:block;line-height:1.1}
+ .mbar small{font-size:12px;color:var(--mute)}
+ footer{padding-bottom:110px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span>
+
+<div class="wrap">
+<header>
+ <nav class="glass">
+  <div class="logos">
+   <img src="img/logo-diabate.jpg" alt="Logo Diabaté Concept">
+   <img src="img/logo-benib.jpg" alt="Logo Béni B">
+   <span>Masterclass IA</span>
+  </div>
+  <a class="btn sm pay" href="#tarif">Réserver <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  <button class="moon" id="theme" aria-label="Changer de thème">
+   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+  </button>
+ </nav>
+</header>
+
+<main>
+<div class="hero">
+ <div>
+  <p class="kick">Masterclass en ligne · 2 soirées</p>
+  <h1 style="margin-top:14px">Spots pub et UGC avec l'IA</h1>
+  <p class="lead">Apprenez à créer des spots publicitaires et des vidéos UGC ultra réalistes avec l'intelligence artificielle, pour promouvoir un produit, une entreprise ou une start-up.</p>
+  <div class="chips">
+   <span class="chip glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Sam. 26 & dim. 27 déc.</b></span>
+   <span class="chip glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>20h30</b>&nbsp;<span class="mute">(GMT+1)</span></span>
+   <span class="chip glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18v12H3z"/><path d="M3 11h18M7 15h3"/></svg><b>5 000 FCFA</b>&nbsp;<span class="mute">les 2 soirées</span></span>
+  </div>
+  <a class="btn pay" href="#tarif">Je réserve ma place <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  <div class="count" id="count" aria-label="Temps avant le début">
+   <div class="glass"><b id="cd-d">0</b><small>jours</small></div>
+   <div class="glass"><b id="cd-h">0</b><small>heures</small></div>
+   <div class="glass"><b id="cd-m">0</b><small>min</small></div>
+   <div class="glass"><b id="cd-s">0</b><small>sec</small></div>
+  </div>
+ </div>
+
+ <div class="duo">
+  <div class="card-p glass a">
+   <div class="ph"><img class="p" src="img/diabate.jpg" alt="Portrait de Diabaté Concept"></div>
+   <div class="tag"><img src="img/logo-diabate.jpg" alt=""><div><b>Diabaté Concept</b><small>Spots publicitaires IA</small></div></div>
+  </div>
+  <div class="card-p glass b">
+   <div class="ph"><img class="p" src="img/benny.webp" alt="Portrait de Béni B"></div>
+   <div class="tag"><img src="img/logo-benib.jpg" alt=""><div><b>Béni B</b><small>Vidéos UGC ultra réalistes</small></div></div>
+  </div>
+ </div>
+</div>
+
+
+<section class="reel" id="realisations">
+ <div class="wrap"><div class="head">
+  <p class="kick">Ce que vous allez savoir faire</p>
+  <h2>Des vidéos réalisées avec l'IA</h2>
+  <p>Spots publicitaires et vidéos UGC : voici le type de vidéos que vous apprendrez à créer.</p>
+ </div></div>
+ <div class="band"><div class="track" id="track"></div></div>
+</section>
+
+<section id="programme">
+ <div class="head">
+  <p class="kick">Ce que vous allez apprendre</p>
+  <h2>Deux expertises, une seule masterclass</h2>
+  <p>Deux façons de faire vendre en vidéo grâce à l'IA, présentées par ceux qui les pratiquent.</p>
+ </div>
+ <div class="two">
+  <article class="vol glass">
+   <span class="badge">Volet 1 · Spots publicitaires</span>
+   <div class="who"><img src="img/logo-diabate.jpg" alt=""><div><b>Diabaté Concept</b><small>Créateur et coach en spots publicitaires</small></div></div>
+   <h3>Créer un spot pub complet avec l'IA</h3>
+   <p class="mute">Du script à la vidéo prête à diffuser, sans tournage ni grosse équipe.</p>
+   <ul>
+    <li>Écrire un script et une accroche qui captent l'attention</li>
+    <li>Générer les scènes, les visuels et la voix avec l'IA</li>
+    <li>Assembler un spot prêt pour les réseaux sociaux</li>
+   </ul>
+  </article>
+  <article class="vol glass">
+   <span class="badge alt">Volet 2 · Vidéos UGC</span>
+   <div class="who"><img src="img/logo-benib.jpg" alt=""><div><b>Béni B</b><small>Entrepreneur web, créateur de vidéos UGC</small></div></div>
+   <h3>Des vidéos UGC ultra réalistes</h3>
+   <p class="mute">Des vidéos façon témoignage client, naturelles et crédibles, pour promouvoir une marque.</p>
+   <ul>
+    <li>Créer un avatar réaliste qui parle face caméra</li>
+    <li>Écrire un script UGC naturel et convaincant</li>
+    <li>Produire une vidéo pour un produit, une entreprise ou une start-up</li>
+   </ul>
+  </article>
+ </div>
+</section>
+
+<section id="intervenants">
+ <div class="head">
+  <p class="kick">Vos intervenants</p>
+  <h2>Ils vous guident pas à pas</h2>
+ </div>
+ <div class="two">
+  <article class="speak glass">
+   <div class="ph"><img src="img/diabate.jpg" alt="Portrait de Diabaté Concept"></div>
+   <div>
+    <div class="brand"><img src="img/logo-diabate.jpg" alt="Logo Diabaté Concept"><h3>Diabaté Concept</h3></div>
+    <p class="role">Créateur et coach formateur</p>
+    <p class="mute">Spécialiste des spots publicitaires réalisés avec l'intelligence artificielle, il forme créateurs et entrepreneurs à produire des publicités vidéo efficaces.</p>
+   </div>
+  </article>
+  <article class="speak glass">
+   <div class="ph"><img class="cut" src="img/benny.webp" alt="Portrait de Béni B"></div>
+   <div>
+    <div class="brand"><img src="img/logo-benib.jpg" alt="Logo Béni B"><h3>Béni B</h3></div>
+    <p class="role">Entrepreneur web · Créateur UGC</p>
+    <p class="mute">Entrepreneur web, il crée des vidéos UGC ultra réalistes avec l'IA pour promouvoir des projets, des entreprises et des start-ups.</p>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section id="public">
+ <div class="head">
+  <p class="kick">Pour qui ?</p>
+  <h2>Pour tous ceux qui veulent vendre en vidéo</h2>
+ </div>
+ <div class="aud">
+  <div class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><b>Entrepreneurs</b><p>Promouvoir votre activité sans payer un tournage.</p></div>
+  <div class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><b>Créateurs de contenu</b><p>Ajouter la pub et l'UGC à vos compétences.</p></div>
+  <div class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><b>Freelances</b><p>Proposer un nouveau service à vos clients.</p></div>
+  <div class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 4a3 3 0 0 1 0 6M21 20c0-2-1-4-3-4.5"/></svg><b>Community managers</b><p>Produire plus de vidéos pour vos pages.</p></div>
+ </div>
+</section>
+
+<section id="dates">
+ <div class="head">
+  <p class="kick">Le rendez-vous</p>
+  <h2>Deux soirées en direct</h2>
+  <p>À 20h30, pour que chacun puisse suivre après sa journée.</p>
+ </div>
+ <div class="days">
+  <div class="day glass"><div class="cal"><span>Samedi</span><b>26</b></div><div><h3>Session 1</h3><p>Samedi 26 décembre · 20h30 (GMT+1)</p></div></div>
+  <div class="day glass"><div class="cal"><span>Dimanche</span><b>27</b></div><div><h3>Session 2</h3><p>Dimanche 27 décembre · 20h30 (GMT+1)</p></div></div>
+ </div>
+</section>
+
+<section id="tarif">
+ <div class="price glass">
+  <p class="kick">Inscription</p>
+  <div class="amount">5 000 <small>FCFA</small></div>
+  <p class="mute">pour les 2 soirées de masterclass</p>
+  <ul>
+   <li>2 sessions en direct, samedi et dimanche</li>
+   <li>Le volet spots publicitaires et le volet UGC</li>
+   <li>Démonstrations pas à pas</li>
+   <li>Accès au groupe WhatsApp des participants</li>
+  </ul>
+  <a class="btn pay" href="#tarif">Je paie et je réserve <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  <p id="pay-msg">Le lien de paiement arrive très bientôt.</p>
+  <p class="note">Paiement en ligne sécurisé. Une fois le paiement effectué, vous rejoignez le groupe WhatsApp de la masterclass.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <p class="sep kick">Apprendre · Créer · Vendre</p>
+ <div class="logos" style="margin-top:26px">
+  <img src="img/logo-diabate.jpg" alt="Logo Diabaté Concept">
+  <img src="img/logo-benib.jpg" alt="Logo Béni B">
+ </div>
+ <div class="spons glass"><img src="img/logo-edunova.jpg" alt="Logo EduNova Academy"><span>Masterclass sponsorisée par <b>EduNova Academy</b></span></div>
+ <p>Masterclass « Spots pub et UGC avec l'IA » · Diabaté Concept × Béni B · Décembre 2026</p>
+</footer>
+</div>
+
+<div class="mbar glass">
+ <div><b>5 000 FCFA</b><small>26 & 27 déc. · 20h30</small></div>
+ <a class="btn sm pay" href="#tarif">Réserver <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+</div>
+
+<script>
+{
+ /* ====== À REMPLIR ======
+    Colle ici ton lien de paiement Chariow ou Maketou, entre les guillemets. */
+ const LIEN_PAIEMENT = "https://edunova-academy.mymaketou.shop/products/spot-pub-et-ugc-avec-lia/checkout";
+ /* Début de la masterclass : samedi 26 décembre 2026, 20h30, GMT+1 */
+ const DEBUT = new Date("2026-12-26T20:30:00+01:00");
+
+
+ // Bande de vidéos (sans son)
+ const clips=[["spot1","h"],["ugc1","v"],["spot2","h"],["spot3","h"],["ugc2","v"],["spot4","h"]];
+ const one=clips.map(([n,t])=>`<div class="clip ${t}"><video src="vid/${n}.mp4" poster="vid/${n}.jpg" muted autoplay loop playsinline preload="metadata" disablepictureinpicture></video><span>${t=="h"?"Spot pub":"UGC"}</span></div>`).join("");
+ const track=document.getElementById("track");
+ track.innerHTML=one+one.replace(/<div class="clip/g,'<div aria-hidden="true" class="clip');
+ track.querySelectorAll("video").forEach(v=>{v.muted=true;v.play().catch(()=>{});});
+
+ // Boutons de paiement
+ const msg = document.getElementById("pay-msg");
+ document.querySelectorAll(".pay").forEach(a => {
+  if (LIEN_PAIEMENT) { a.href = LIEN_PAIEMENT; a.target = "_blank"; a.rel = "noopener"; }
+  else a.addEventListener("click", () => { msg.style.display = "block"; });
+ });
+
+ // Compte à rebours
+ const el = k => document.getElementById("cd-" + k);
+ const tick = () => {
+  let s = Math.max(0, Math.floor((DEBUT - Date.now()) / 1000));
+  if (s === 0) { document.getElementById("count").innerHTML = '<div class="glass" style="width:auto;padding:12px 20px"><b style="font-size:18px">C\'est parti !</b></div>'; clearInterval(timer); return; }
+  el("d").textContent = Math.floor(s / 86400);
+  el("h").textContent = Math.floor(s % 86400 / 3600);
+  el("m").textContent = Math.floor(s % 3600 / 60);
+  el("s").textContent = s % 60;
+ };
+ const timer = setInterval(tick, 1000); tick();
+
+ // Mode sombre
+ const root = document.documentElement;
+ document.getElementById("theme").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+ });
+}
+</script>
+</body>
+</html>
