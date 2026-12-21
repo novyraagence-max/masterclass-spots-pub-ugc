@@ -48,7 +48,13 @@ main{width:100%;max-width:560px;padding:36px 28px;text-align:center}
 .info svg{width:22px;height:22px;color:var(--link);flex:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;width:100%;padding:8px 24px;border-radius:999px;border:0;background:#1fa855;color:#fff;font:700 17px "Plus Jakarta Sans",sans-serif;text-decoration:none;box-shadow:0 14px 30px rgba(31,168,85,.4);animation:pulse 2.4s ease-in-out infinite}
 .btn svg{width:24px;height:24px}
-@keyframes pulse{50%{box-shadow:0 14px 30px rgba(31,168,85,.5),0 0 0 12px rgba(31,168,85,0)}}
+.btn{position:relative;overflow:hidden;animation:pulse 2s ease-in-out infinite,bounce 2s ease-in-out infinite}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:shine 2.6s ease-in-out infinite}
+.btn svg{animation:wiggle 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 14px 30px rgba(31,168,85,.4),0 0 0 0 rgba(31,168,85,.5)}60%{box-shadow:0 14px 30px rgba(31,168,85,.5),0 0 0 16px rgba(31,168,85,0)}}
+@keyframes bounce{0%,70%,100%{transform:translateY(0) scale(1)}78%{transform:translateY(-4px) scale(1.03)}86%{transform:translateY(0) scale(.99)}92%{transform:translateY(-2px) scale(1.01)}}
+@keyframes shine{0%,50%{left:-60%}100%{left:130%}}
+@keyframes wiggle{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-14deg)}82%{transform:rotate(12deg)}88%{transform:rotate(-6deg)}}
 .btn:focus-visible{outline:3px solid #f5b81c;outline-offset:3px}
 .note{margin-top:16px;font-size:14px;color:var(--mute)}
 .wait{padding:16px 18px;border-radius:18px;font-weight:500}
