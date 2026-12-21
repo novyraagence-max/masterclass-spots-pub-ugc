@@ -241,6 +241,7 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
 .vip>p{color:#dbe3ff}
 .vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
 .vgrid div{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.vgrid .vlogo{flex:none;width:52px;height:52px;border-radius:14px;object-fit:cover;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .vgrid svg{flex:none;width:28px;height:28px;color:var(--gold)}
 .vgrid b{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:17px;margin-bottom:2px}
 .vgrid small{color:#c9d4ff;font-size:14px}
@@ -447,9 +448,9 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
   <p>Pour les 20 premiers inscrits, jusqu'au vendredi 25 décembre au soir.</p>
   <div class="vgrid">
    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h4M7 12h7"/></svg><p><b>Formation en community management</b><small>Offerte, en auto-formation : vous la suivez depuis chez vous, à votre rythme.</small></p></div>
-   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><p><b>7 jours d'accompagnement premium</b><small>Un accès de 7 jours à l'accompagnement premium d'EduNova Academy.</small></p></div>
+   <div><img class="vlogo" src="img/logo-edunova.jpg" alt="Logo EduNova Academy"><p><b>7 jours d'accompagnement premium</b><small>Un accès de 7 jours à l'accompagnement premium d'EduNova Academy.</small></p></div>
   </div>
-  <div class="vcd" id="vcd"><em>Fin de l'offre dans</em><span id="vb-d">0<small>jours</small></span><span id="vb-h">0<small>h</small></span><span id="vb-m">0<small>min</small></span></div>
+  <div class="vcd" id="vcd"><em>Fin de l'offre dans</em><span id="vb-d">0<small>jours</small></span><span id="vb-h">0<small>h</small></span><span id="vb-m">0<small>min</small></span><span id="vb-s">0<small>sec</small></span></div>
  </div>
 </section>
 
@@ -569,9 +570,9 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
  const tick = () => {
   const ms = FIN_BONUS - Date.now();
   if (ms <= 0) { vip.classList.add("fin"); vip.querySelector("h3").textContent = "Les bonus exceptionnels sont terminés"; vip.querySelector("p").textContent = "Le pack de 3 modèles reste offert à tous les inscrits."; return; }
-  const m = Math.floor(ms/60000);
-  set("d", Math.floor(m/1440), "jours"); set("h", Math.floor(m%1440/60), "h"); set("m", m%60, "min");
-  setTimeout(tick, 20000);
+  const t = Math.floor(ms/1000);
+  set("d", Math.floor(t/86400), "jours"); set("h", Math.floor(t%86400/3600), "h"); set("m", Math.floor(t%3600/60), "min"); set("s", t%60, "sec");
+  setTimeout(tick, 1000);
  };
  tick();
 }
