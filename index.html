@@ -164,6 +164,13 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
 .spons{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:8px 16px 8px 8px;border-radius:18px;font-size:14px;color:var(--mute)}
 .spons img{width:44px;height:44px;border-radius:12px;object-fit:cover}
 .spons b{color:var(--ink)}
+.faq{max-width:780px;margin:0 auto;display:grid;gap:14px}
+.faq details{border-radius:22px;padding:0 22px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font:700 17px "Plus Jakarta Sans",sans-serif}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;background:linear-gradient(135deg,var(--blue),var(--blue2));transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mute);padding:0 0 20px}
 .mbar{display:none}
 
 @media(max-width:900px){
@@ -351,6 +358,22 @@ footer p{font-size:14px;color:var(--mute);margin-top:14px}
   <a class="btn pay" href="#tarif">Je paie et je réserve <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
   <p id="pay-msg">Le lien de paiement arrive très bientôt.</p>
   <p class="note">Paiement en ligne sécurisé. Une fois le paiement effectué, vous rejoignez le groupe WhatsApp de la masterclass.</p>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="head">
+  <p class="kick">Questions fréquentes</p>
+  <h2>Vous avez des questions ?</h2>
+ </div>
+ <div class="faq">
+  <details class="glass"><summary>Comment se déroule la masterclass ?</summary><p>En ligne et en direct, sur deux soirées : samedi 26 et dimanche 27 décembre, à 20h30 (GMT+1).</p></details>
+  <details class="glass"><summary>Combien coûte l'inscription ?</summary><p>5 000 FCFA pour les deux soirées, payés une seule fois.</p></details>
+  <details class="glass"><summary>Comment je paie ?</summary><p>Cliquez sur « Je réserve ma place » : vous arrivez sur la page de paiement sécurisée Maketou.</p></details>
+  <details class="glass"><summary>Que se passe-t-il après mon paiement ?</summary><p>Vous recevez le lien du groupe WhatsApp de la masterclass, où toutes les informations sont partagées.</p></details>
+  <details class="glass"><summary>Qui sont les intervenants ?</summary><p>Diabaté Concept, créateur et coach en spots publicitaires avec l'IA, et Béni B, entrepreneur web spécialisé dans les vidéos UGC ultra réalistes.</p></details>
+  <details class="glass"><summary>À qui s'adresse la masterclass ?</summary><p>Aux entrepreneurs, créateurs de contenu, freelances et community managers qui veulent créer des vidéos qui font vendre.</p></details>
+  <details class="glass"><summary>De quoi ai-je besoin pour suivre ?</summary><p>D'un téléphone ou d'un ordinateur avec une connexion internet.</p></details>
  </div>
 </section>
 </main>
